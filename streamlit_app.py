@@ -1,9 +1,10 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
 # Load saved pipeline
-pipe = joblib.load('models/churn_pipeline_v1.joblib')
+pipe = joblib.load(Path(__file__).parent / 'churn_pipeline_v1.joblib')
 
 st.title("📞 Telco Customer Churn Predictor")
 st.write("Enter customer details below to predict churn probability:")
@@ -19,9 +20,9 @@ phoneservice = st.selectbox('Phone Service', ['Yes','No'])
 # --- Fill remaining columns with default values ---
 default_values = {
     'TotalCharges': tenure * monthly,  # approximate
-    'Partner': 'No',
-    'Dependents': 'No',
-    'PaperlessBilling': 'Yes',
+    'Partner': 0,
+    'Dependents': 0,
+    'PaperlessBilling': 1,
     'gender': 'Female',
     'MultipleLines': 'No',
     'OnlineSecurity': 'No',
@@ -31,7 +32,8 @@ default_values = {
     'StreamingTV': 'No',
     'StreamingMovies': 'No',
     'PaymentMethod': 'Electronic check',
-    'tenure_group': '0-12'
+    'tenure_group': ('0-12' if tenure <= 12 else '13-24' if tenure <= 24
+                     else '25-48' if tenure <= 48 else '49-60' if tenure <= 60 else '60+')
 }
 
 # --- Prepare DataFrame for prediction ---
@@ -41,7 +43,7 @@ input_df = pd.DataFrame([{
     'Contract': contract,
     'InternetService': internet,
     'SeniorCitizen': senior,
-    'PhoneService': phoneservice,
+    'PhoneService': 1 if phoneservice == 'Yes' else 0,
     **default_values
 }])
 
