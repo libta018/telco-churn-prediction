@@ -113,5 +113,3 @@ Use Python 3.11.
 | `streamlit_app.py` | Web app |
 | `churn_pipeline_v1.joblib` | Saved pipeline |
 | `Telco-Customer-Churn.csv` | Data |
-
-**Data source:** [Kaggle: Telco Customer Churn](https://www.kaggle.com/blastchar/telco-customer-churn)
